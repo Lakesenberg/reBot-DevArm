@@ -163,7 +163,8 @@ class SeeedB601FollowerBase(Robot):
             )
             self.calibrate()
 
-        for cam in self.cameras.values():
+        for cam_key, cam in self.cameras.items():
+            logger.info(f"正在连接相机「{cam_key}」: {cam}")
             cam.connect()
 
         self.configure()
